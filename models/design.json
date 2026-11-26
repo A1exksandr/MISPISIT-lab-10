@@ -1,0 +1,53 @@
+{
+  "Employee": {
+    "abstract": true,
+    "fields": ["ssn: str", "name: str", "email: str"],
+    "methods": ["role(self) -> str"]
+  },
+  "AdministrativeEmployee": {
+    "base": "Employee",
+    "methods": ["role(self) -> str"]
+  },
+  "ResearchEmployee": {
+    "base": "Employee",
+    "fields": ["field: str", "institutes: tuple[Institute, ...]"],
+    "methods": ["role(self) -> str"]
+  },
+  "Lecturer": {
+    "base": "ResearchEmployee",
+    "fields": ["courses: dict[int, Course] = field(default_factory=dict)"],
+    "methods": ["role(self) -> str"]
+  },
+  "Institute": {
+    "fields": ["name: str", "address: str"]
+  },
+  "Faculty": {
+    "fields": ["name: str", "dean: Employee", "institutes: tuple[Institute, ...]"]
+  },
+  "Project": {
+    "fields": ["name: str", "start: date", "end: date"]
+  },
+  "Participation": {
+    "fields": ["researcher: ResearchEmployee", "project: Project", "hours: int"]
+  },
+  "Course": {
+    "fields": ["id: int", "name: str", "weekly_hours: int"]
+  },
+  "University": {
+    "fields": [
+      "faculties: dict[str, Faculty] = field(default_factory=dict)",
+      "employees: dict[str, Employee] = field(default_factory=dict)",
+      "projects: dict[str, Project] = field(default_factory=dict)",
+      "participations: dict[tuple[str, str], Participation] = field(default_factory=dict)",
+      "courses: dict[int, Course] = field(default_factory=dict)"
+    ],
+    "methods": [
+      "employee_count(self) -> int",
+      "register_faculty(self, name: str, dean_ssn: str, institutes: dict[str, str]) -> Faculty",
+      "register_employee(self, ssn: str, name: str, email: str, role: str, research_field: str = '', institute_names: tuple[str, ...] = ()) -> Employee",
+      "assign_project(self, ssn: str, name: str, start: date, end: date, hours: int) -> Participation",
+      "assign_course(self, ssn: str, course_id: int, name: str, weekly_hours: int) -> Course",
+      "directory(self) -> list[str]"
+    ]
+  }
+}
