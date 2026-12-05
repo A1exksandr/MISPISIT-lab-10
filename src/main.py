@@ -2,7 +2,6 @@ from datetime import date
 
 from university import University
 
-
 class Console:
     def __init__(self, university: University) -> None:
         self.university = university
