@@ -2,6 +2,13 @@
 
 Лабораторная работа № 10 по МиСПИСиТ. Воробьев А. Е., 6 группа.
 
+## Описание
+
+Программа предназначена для учёта структуры университета, сотрудников, научных
+проектов и учебных курсов. Оператор работает с одной информационной системой
+через консольное меню. Классы предметной области и правила учёта реализованы
+на Python, а структура и сценарии взаимодействия описаны диаграммами UML.
+
 ## Запуск
 
 Требуется Python 3.10 или новее. Программа хранит данные в памяти в пределах одного запуска.
@@ -49,16 +56,20 @@ python3 src/main.py
 
 ## Модель
 
-Откройте [university.drawio](models/university.drawio) в draw.io. В модели 12 вкладок.
-[Диаграмма прецедентов](evidence/diagrams/use-cases.png) задаёт одну систему с
-ролью «Оператор университета». [Диаграмма классов](evidence/diagrams/classes.png)
-описывает предметную область и консольный интерфейс.
+В [модели Draw.io](models/university.drawio) 12 диаграмм. Диаграмма
+прецедентов задаёт одну систему и роль «Оператор университета». Диаграммы классов
+описывают предметную область и консольный интерфейс.
+
+- [Диаграмма прецедентов (PNG)](evidence/diagrams/use-cases.png)
+- [Диаграмма классов Draw.io (PNG)](evidence/diagrams/classes.png)
+- [Диаграмма классов Visual Paradigm (PNG)](evidence/diagrams/vp-classes.png)
+- [Редактируемый проект Visual Paradigm (.vpp)](models/university-class-model.vpp)
 
 | Прецедент | Команда | Вызов в University | Sequence | Activity |
 |---|---:|---|---|---|
 | UC-1 · Зарегистрировать сотрудника | 1 | `register_employee` | [PNG](evidence/diagrams/uc1-sequence.png) | [PNG](evidence/diagrams/uc1-activity.png) |
 | UC-2 · Зарегистрировать факультет | 2 | `register_faculty` | [PNG](evidence/diagrams/uc2-sequence.png) | [PNG](evidence/diagrams/uc2-activity.png) |
-| UC-3 · Учесть участие сотрудника в научном проекте | 3 | `assign_project` | [PNG](evidence/diagrams/sequence.png) | [PNG](evidence/diagrams/activity.png) |
+| UC-3 · Учесть участие сотрудника в научном проекте | 3 | `assign_project` | [PNG](evidence/diagrams/uc3-sequence.png) | [PNG](evidence/diagrams/uc3-activity.png) |
 | UC-4 · Назначить преподавателю курс | 4 | `assign_course` | [PNG](evidence/diagrams/uc4-sequence.png) | [PNG](evidence/diagrams/uc4-activity.png) |
 | UC-5 · Просмотреть справочник | 5 | `directory` | [PNG](evidence/diagrams/uc5-sequence.png) | [PNG](evidence/diagrams/uc5-activity.png) |
 
@@ -101,39 +112,42 @@ python3 tools/check_sync.py
 получателей, операциями и числом аргументов. Действия и условия Activity
 сверяются по сценариям в [scenarios.py](tools/scenarios.py) и контрольным запускам.
 
+Результат проверки синхронизации:
+
+```text
+ОК: классы, связи, меню и вызовы на пяти Sequence сверены с Python.
+```
+
+Демонстрационный запуск также пройден успешно. После отклонения отрицательного
+числа часов система учла 48 часов по проекту, назначила курс № 101 и вывела
+справочник с двумя сотрудниками, факультетом и двумя кафедрами.
+
 `python3 tools/behavior.py` обновляет страницы Sequence и Activity из сценариев.
 `python3 tools/reverse.py` пересоздаёт вкладку классов из AST и применяет
 раскладку из скрипта. Если раскладка правилась вручную, запускайте обратное
 проектирование на копии файла и переносите изменения состава классов отдельно.
 
-## Visual Paradigm 18.1
+## Прямое и обратное проектирование в Visual Paradigm 18.1
 
-[university-class-model.vpp](models/university-class-model.vpp) — проект,
-сохранённый Visual Paradigm после Instant Reverse. В экспортированном XMI
-проверены 11 классов, атрибуты и операции. В
-[диаграмме классов после обратного проектирования](evidence/diagrams/vp-classes.png)
-показаны три обобщения и 12 связей с кратностями, включая две агрегации и
-пять композиций. Связи перенесены из модели Draw.io через API Visual Paradigm.
-Исходная модель до реализации хранится в [design.json](models/design.json). Прямой импорт рабочих файлов
-не извлёк классы. Для воспроизведения импорта создайте совместимое представление:
+В проекте [university-class-model.vpp](models/university-class-model.vpp)
+восстановлены 11 классов, три обобщения и 12 связей с кратностями. Диаграмма
+сформирована после Instant Reverse, а ассоциации, агрегации и композиции
+добавлены по модели предметной области. Итоговые связи сверены через XMI.
+
+Для импорта Python используется совместимое представление, извлекаемое из
+актуального кода, с объявлениями классов, полей, методов и наследования.
 
 ```bash
 mkdir -p .local
 python3 tools/vp_source.py > .local/university-model.py
 ```
 
-В Instant Reverse выберите **Python Source** и этот файл. Представление
-извлекается из актуального кода. Оно переносит объявления классов, поля, методы
-и наследование. Полный набор аннотаций типов и поведенческие диаграммы
-доступны в Draw.io.
-
-Для генерации откройте **Tools → Code → Instant Generator**, выберите
-**Python 3** и диаграмму классов, укажите отдельный каталог. Проверочный запуск
-до переноса ассоциаций создал 11 файлов-заготовок в `.local/vp/python-output/`. Синтаксическая
-проверка прошла для 10 файлов. В сгенерированном `University.py` Visual
-Paradigm поместил обязательный параметр после параметра со значением по
-умолчанию. Рабочие модули в `src/` компилируются и используются для запуска
-лабораторной.
+В Visual Paradigm выберите **Instant Reverse → Python Source** и укажите
+полученный файл. Для прямого проектирования используется **Instant Generator →
+Python 3** с выводом заготовок в отдельный каталог. Проверочный запуск генератора
+создал 11 файлов. Один из них потребовал корректировки порядка параметров.
+Рабочая реализация в `src/` успешно компилируется и выполняет все пять
+прецедентов.
 
 - [Instant Reverse для Python](https://circle.visual-paradigm.com/docs/code-engineering/instant-reverse/how-to-generate-uml-from-python/)
 - [Instant Generator для Python](https://www.visual-paradigm.com/support/documents/vpuserguide/276/330/7400_instantgener.html)
